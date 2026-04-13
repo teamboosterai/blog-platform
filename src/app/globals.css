@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #075a1d;
+  --color-accent: #3609b3;
+  --color-bg-warm: #f2fef8;
+  --color-text-primary: #164c24;
+  --color-text-secondary: #348449;
+  --color-alert-bg: #075a1d;
+  --color-alert-accent: #3609b3;
+  --font-heading: system-ui, Georgia, serif;
+  --font-body: system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-accent: var(--color-accent);
+  --color-bg-warm: var(--color-bg-warm);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+}
+
+body {
+  background: var(--color-bg-warm);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+a {
+  color: var(--color-accent);
+  transition: opacity 0.2s;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+}
+
+.dark body {
+  background: #0f172a;
+  color: #cbd5e1;
+}
+
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: #e2e8f0;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  color: var(--color-text-primary);
+}
+
+/* Theme switcher button */
+.theme-switch {
+  all: unset;
+  position: absolute;
+  right: 20px;
+  top: 70px;
+  display: inline-block;
+  color: currentColor;
+  border-radius: 50%;
+  border: 1px dashed currentColor;
+  cursor: pointer;
+  --size: 24px;
+  height: var(--size);
+  width: var(--size);
+  transition: all 0.3s ease-in-out 0s !important;
+}
+
+[data-mode="system"] .theme-switch::after {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  font-weight: 600;
+  font-size: calc(var(--size) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  content: "A";
+}
+
+[data-mode="light"] .theme-switch {
+  box-shadow: 0 0 50px 10px yellow;
+  background-color: yellow;
+  border: 1px solid orangered;
+}
+
+[data-mode="dark"] .theme-switch {
+  box-shadow: calc(var(--size) / 4) calc(var(--size) / -4) calc(var(--size) / 8) inset #fff;
+  border: none;
+  background: transparent;
+}
+
+/* Markdown / prose styles */
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose h2 {
+  font-size: 1.875rem;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  line-height: 1.375;
+}
+
+.prose h3 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  line-height: 1.375;
+}
